@@ -1,0 +1,294 @@
+---
+$id: https://occupations.org.ai/[code]
+$context: https://onet.org.ai
+$type: Occupation
+code: "[O*NET-SOC code]"
+name: "[Occupation title]"
+title: "[Occupation title]"
+description: "[Occupation description]"
+alternativeTitles: []
+sampleOfReportedTitles: []
+skills:
+  - name: "[SkillName]"
+    importance: 0.0  # 1-5 scale
+    level: 0.0       # 1-7 scale
+knowledge:
+  - name: "[KnowledgeName]"
+    importance: 0.0  # 1-5 scale
+abilities:
+  - name: "[AbilityName]"
+    importance: 0.0  # 1-5 scale
+    level: 0.0       # 1-7 scale
+activities:
+  - name: "[ActivityName]"
+    importance: 0.0  # 1-5 scale
+tasks: ["[TaskName]"]
+technology:
+  - category: "[CategoryName]"
+    examples: []
+tools:
+  - category: "[CategoryName]"
+    examples: []
+workContext:
+  - element: "[ContextElement]"
+    value: "[ContextValue]"
+workStyles:
+  - name: "[StyleName]"
+    importance: 0.0  # 1-5 scale
+workValues:
+  - name: "[ValueName]"
+    extent: 0.0      # 1-7 scale
+jobZone: 0           # 1-5
+education:
+  level: "[Education level]"
+  required: "[Required education]"
+experience:
+  category: "[Experience category]"
+  background: "[Experience background]"
+training:
+  postalTraining: "[Postal training info]"
+interests:
+  riasecCode: "[RIASEC code]"
+  interests:
+    - name: "[InterestName]"
+      score: 0.0     # 1-7 scale
+relatedOccupations:
+  - code: "[Related O*NET-SOC code]"
+    name: "[Related occupation name]"
+wages:
+  annual:
+    median: 0
+    pct10: 0
+    pct25: 0
+    pct75: 0
+    pct90: 0
+  hourly:
+    median: 0
+    pct10: 0
+    pct25: 0
+    pct75: 0
+    pct90: 0
+employment:
+  current: 0
+  projected: 0
+  openings: 0
+  growthRate: 0.0
+industries:
+  - code: "[NAICS code]"
+    name: "[Industry name]"
+    percentage: 0.0
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Occupation"
+  onetCode={frontmatter.code}
+  naicsCodes={frontmatter.industries?.map(i => i.code)}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**O\*NET-SOC Code**: {frontmatter.code}
+**Job Zone**: {frontmatter.jobZone}
+**Education**: {frontmatter.education?.level}
+**RIASEC**: {frontmatter.interests?.riasecCode}
+
+### Alternative Titles
+
+{frontmatter.alternativeTitles?.length > 0 && (
+  <ul>
+    {frontmatter.alternativeTitles.map((title, i) => (
+      <li key={i}>{title}</li>
+    ))}
+  </ul>
+)}
+
+### Sample Titles
+
+{frontmatter.sampleOfReportedTitles?.length > 0 && (
+  <ul>
+    {frontmatter.sampleOfReportedTitles.map((title, i) => (
+      <li key={i}>{title}</li>
+    ))}
+  </ul>
+)}
+
+## Key Characteristics
+
+### Skills
+
+<SkillsTable skills={frontmatter.skills} />
+
+Top skills required for this occupation, rated by importance and level.
+
+### Knowledge
+
+<KnowledgeTable knowledge={frontmatter.knowledge} />
+
+Areas of knowledge critical to performing this occupation.
+
+### Abilities
+
+<AbilitiesTable abilities={frontmatter.abilities} />
+
+Enduring attributes that influence job performance.
+
+### Work Activities
+
+<ActivitiesTable activities={frontmatter.activities} />
+
+General work activities performed in this occupation.
+
+## Tasks
+
+<TasksList tasks={frontmatter.tasks} occupation={frontmatter.name} />
+
+Specific task statements describing what workers do in this occupation.
+
+## Technology & Tools
+
+### Technology
+
+<TechnologyTable technology={frontmatter.technology} />
+
+Software, systems, and technologies commonly used.
+
+### Tools
+
+<ToolsTable tools={frontmatter.tools} />
+
+Equipment, instruments, and tools commonly used.
+
+## Work Environment
+
+### Work Context
+
+<WorkContextTable context={frontmatter.workContext} />
+
+Physical and social factors that characterize the work setting.
+
+### Work Styles
+
+<WorkStylesTable styles={frontmatter.workStyles} />
+
+Personal characteristics that affect job performance.
+
+### Work Values
+
+<WorkValuesTable values={frontmatter.workValues} />
+
+Aspects of work that are important to worker satisfaction.
+
+## Education & Experience
+
+**Education Level**: {frontmatter.education?.level}
+**Required**: {frontmatter.education?.required}
+
+**Experience Category**: {frontmatter.experience?.category}
+**Background**: {frontmatter.experience?.background}
+
+**Post-Employment Training**: {frontmatter.training?.postalTraining}
+
+## Interests
+
+**Holland Code (RIASEC)**: {frontmatter.interests?.riasecCode}
+
+<InterestsTable interests={frontmatter.interests?.interests} />
+
+## Career Information
+
+### Wages
+
+<WagesTable wages={frontmatter.wages} />
+
+National wage estimates for this occupation.
+
+### Employment
+
+<EmploymentTable employment={frontmatter.employment} />
+
+Current employment and projected growth.
+
+### Industries
+
+<IndustriesTable industries={frontmatter.industries} />
+
+Industries where this occupation is commonly found.
+
+### Related Occupations
+
+<RelatedOccupationsTable occupations={frontmatter.relatedOccupations} />
+
+Other occupations with similar characteristics.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Occupation } from 'occupations.org.ai'
+
+// Get occupation data
+const occupation = await $.Occupation.get('{frontmatter.code}')
+
+// Find workers with this occupation
+const workers = await db.query(
+  $.Person.has.$.Occupation,
+  { where: { code: '{frontmatter.code}' } }
+)
+
+// Find required skills
+const skills = occupation.skills
+  .filter(s => s.importance >= 4.0)
+  .map(s => s.name)
+
+// Match candidates to occupation
+const matches = await $.Occupation.matchCandidates({
+  code: '{frontmatter.code}',
+  minSkillMatch: 0.7,
+  maxResults: 10
+})
+
+// Find training programs
+const training = await db.related(
+  occupation,
+  $.requires,
+  $.EducationalOccupationalProgram
+)
+```
+
+## Semantic Patterns
+
+```typescript
+// Occupation relationships
+$.Person.has.Occupation
+$.Person.seeks.Occupation
+$.Organization.offers.Occupation
+$.JobPosting.describes.Occupation
+
+// Skill relationships
+$.Occupation.requires.Skill
+$.Person.has.Skill
+$.TrainingProgram.teaches.Skill
+
+// Task relationships
+$.Occupation.includes.Task
+$.Person.performs.Task
+$.Workflow.automates.Task
+
+// Industry relationships
+$.Occupation.worksIn.Industry
+$.Industry.employs.Occupation
+```
+
+## Resources
+
+- [O\*NET Online: {frontmatter.name}](https://www.onetonline.org/link/summary/{frontmatter.code})
+- [O\*NET Code Connector](https://www.onetcodeconnector.org/ccreport/{frontmatter.code})
+- [Career Outlook Handbook](https://www.bls.gov/ooh/)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

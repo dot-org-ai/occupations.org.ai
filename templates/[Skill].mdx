@@ -1,0 +1,114 @@
+---
+$id: https://occupations.org.ai/skills/[elementId]
+$context: https://onet.org.ai
+$type: Skill
+elementId: "[Element ID]"
+name: "[Skill name]"
+title: "[Skill name]"
+description: "[Skill description]"
+category: "[Basic Skills|Cross-Functional Skills|Technical Skills]"
+subcategory: "[Subcategory]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+    importance: 0.0  # 1-5 scale
+    level: 0.0       # 1-7 scale
+relatedSkills:
+  - elementId: "[Related skill ID]"
+    name: "[Related skill name]"
+relatedKnowledge:
+  - elementId: "[Related knowledge ID]"
+    name: "[Related knowledge name]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Skill"
+  onetElementId={frontmatter.elementId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Element ID**: {frontmatter.elementId}
+**Category**: {frontmatter.category}
+**Subcategory**: {frontmatter.subcategory}
+
+## Occupations Requiring This Skill
+
+<OccupationsBySkillTable occupations={frontmatter.occupations} skillName={frontmatter.name} />
+
+Occupations ranked by importance and required level of this skill.
+
+## Related Skills
+
+<RelatedSkillsTable skills={frontmatter.relatedSkills} />
+
+Other skills commonly associated with {frontmatter.name}.
+
+## Related Knowledge
+
+<RelatedKnowledgeTable knowledge={frontmatter.relatedKnowledge} />
+
+Knowledge areas that support this skill.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Skill } from 'occupations.org.ai'
+
+// Get skill data
+const skill = await $.Skill.get('{frontmatter.elementId}')
+
+// Find occupations requiring this skill
+const occupations = await db.query(
+  $.Occupation.requires.$.Skill,
+  {{ where: {{ elementId: '{frontmatter.elementId}' }} }}
+)
+
+// Find high-importance occupations (importance >= 4.0)
+const criticalOccupations = skill.occupations
+  .filter(o => o.importance >= 4.0)
+  .sort((a, b) => b.importance - a.importance)
+
+// Find people with this skill
+const workers = await db.query(
+  $.Person.has.$.Skill,
+  {{ where: {{ name: '{frontmatter.name}' }} }}
+)
+
+// Match skill to training programs
+const training = await db.related(
+  skill,
+  $.Skill.taughtBy,
+  $.EducationalOccupationalProgram
+)
+```
+
+## Semantic Patterns
+
+```typescript
+// Skill relationships
+$.Person.has.Skill
+$.Person.develops.Skill
+$.Occupation.requires.Skill
+$.TrainingProgram.teaches.Skill
+$.JobPosting.requires.Skill
+
+// Skill development
+$.Course.builds.Skill
+$.Experience.strengthens.Skill
+$.Certification.validates.Skill
+```
+
+## Resources
+
+- [O\*NET Skills: {frontmatter.name}](https://www.onetonline.org/find/descriptor/browse/Skills/)
+- [O\*NET Content Model](https://www.onetcenter.org/content.html)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

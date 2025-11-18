@@ -1,0 +1,104 @@
+---
+$id: https://occupations.org.ai/knowledge/[elementId]
+$context: https://onet.org.ai
+$type: Knowledge
+elementId: "[Element ID]"
+name: "[Knowledge area name]"
+title: "[Knowledge area name]"
+description: "[Knowledge description]"
+category: "[Category]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+    importance: 0.0  # 1-5 scale
+relatedKnowledge:
+  - elementId: "[Related knowledge ID]"
+    name: "[Related knowledge name]"
+relatedSkills:
+  - elementId: "[Related skill ID]"
+    name: "[Related skill name]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Knowledge"
+  onetElementId={frontmatter.elementId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Element ID**: {frontmatter.elementId}
+**Category**: {frontmatter.category}
+
+## Occupations Requiring This Knowledge
+
+<OccupationsByKnowledgeTable occupations={frontmatter.occupations} knowledgeName={frontmatter.name} />
+
+Occupations ranked by importance of this knowledge area.
+
+## Related Knowledge Areas
+
+<RelatedKnowledgeTable knowledge={frontmatter.relatedKnowledge} />
+
+Other knowledge areas commonly associated with {frontmatter.name}.
+
+## Related Skills
+
+<RelatedSkillsTable skills={frontmatter.relatedSkills} />
+
+Skills that build upon or utilize this knowledge.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Knowledge } from 'occupations.org.ai'
+
+// Get knowledge data
+const knowledge = await $.Knowledge.get('{frontmatter.elementId}')
+
+// Find occupations requiring this knowledge
+const occupations = await db.query(
+  $.Occupation.requires.$.Knowledge,
+  {{ where: {{ elementId: '{frontmatter.elementId}' }} }}
+)
+
+// Find educational programs teaching this knowledge
+const programs = await db.query(
+  $.EducationalOccupationalProgram.teaches.$.Knowledge,
+  {{ where: {{ name: '{frontmatter.name}' }} }}
+)
+
+// Find people with this knowledge
+const experts = await db.query(
+  $.Person.has.$.Knowledge,
+  {{ where: {{ name: '{frontmatter.name}' }} }}
+)
+```
+
+## Semantic Patterns
+
+```typescript
+// Knowledge relationships
+$.Person.has.Knowledge
+$.Occupation.requires.Knowledge
+$.EducationalOccupationalProgram.teaches.Knowledge
+$.Course.covers.Knowledge
+
+// Knowledge application
+$.Project.applies.Knowledge
+$.Task.requires.Knowledge
+$.Certification.validates.Knowledge
+```
+
+## Resources
+
+- [O\*NET Knowledge: {frontmatter.name}](https://www.onetonline.org/find/descriptor/browse/Knowledge/)
+- [O\*NET Content Model](https://www.onetcenter.org/content.html)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

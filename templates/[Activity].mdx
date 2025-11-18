@@ -1,0 +1,84 @@
+---
+$id: https://occupations.org.ai/activities/[elementId]
+$context: https://onet.org.ai
+$type: Activity
+elementId: "[Element ID]"
+name: "[Activity name]"
+title: "[Activity name]"
+description: "[Activity description]"
+category: "[Work Activity Category]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+    importance: 0.0  # 1-5 scale
+relatedActivities:
+  - elementId: "[Related activity ID]"
+    name: "[Related activity name]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Activity"
+  onetElementId={frontmatter.elementId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Element ID**: {frontmatter.elementId}
+**Category**: {frontmatter.category}
+
+## Occupations Performing This Activity
+
+<OccupationsByActivityTable occupations={frontmatter.occupations} activityName={frontmatter.name} />
+
+Occupations ranked by importance of this work activity.
+
+## Related Activities
+
+<RelatedActivitiesTable activities={frontmatter.relatedActivities} />
+
+Other work activities commonly performed alongside {frontmatter.name}.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Activity } from 'occupations.org.ai'
+
+// Get activity data
+const activity = await $.Activity.get('{frontmatter.elementId}')
+
+// Find occupations performing this activity
+const occupations = await db.query(
+  $.Occupation.performs.$.Activity,
+  {{ where: {{ elementId: '{frontmatter.elementId}' }} }}
+)
+
+// Track activity performance
+await $.Person.performs($.Activity, {{
+  elementId: '{frontmatter.elementId}',
+  date: new Date(),
+  duration: 'PT4H'
+}})
+```
+
+## Semantic Patterns
+
+```typescript
+// Activity relationships
+$.Person.performs.Activity
+$.Occupation.includes.Activity
+$.Process.requires.Activity
+$.Workflow.contains.Activity
+```
+
+## Resources
+
+- [O\*NET Work Activities](https://www.onetonline.org/find/descriptor/browse/Work_Activities/)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

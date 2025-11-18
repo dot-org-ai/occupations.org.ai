@@ -1,0 +1,97 @@
+---
+$id: https://occupations.org.ai/abilities/[elementId]
+$context: https://onet.org.ai
+$type: Ability
+elementId: "[Element ID]"
+name: "[Ability name]"
+title: "[Ability name]"
+description: "[Ability description]"
+category: "[Cognitive|Physical|Psychomotor|Sensory]"
+subcategory: "[Subcategory]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+    importance: 0.0  # 1-5 scale
+    level: 0.0       # 1-7 scale
+relatedAbilities:
+  - elementId: "[Related ability ID]"
+    name: "[Related ability name]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Ability"
+  onetElementId={frontmatter.elementId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Element ID**: {frontmatter.elementId}
+**Category**: {frontmatter.category}
+**Subcategory**: {frontmatter.subcategory}
+
+## Occupations Requiring This Ability
+
+<OccupationsByAbilityTable occupations={frontmatter.occupations} abilityName={frontmatter.name} />
+
+Occupations ranked by importance and required level of this ability.
+
+## Related Abilities
+
+<RelatedAbilitiesTable abilities={frontmatter.relatedAbilities} />
+
+Other abilities commonly associated with {frontmatter.name}.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Ability } from 'occupations.org.ai'
+
+// Get ability data
+const ability = await $.Ability.get('{frontmatter.elementId}')
+
+// Find occupations requiring this ability
+const occupations = await db.query(
+  $.Occupation.requires.$.Ability,
+  {{ where: {{ elementId: '{frontmatter.elementId}' }} }}
+)
+
+// Find high-level requirements (level >= 5.0)
+const demandingOccupations = ability.occupations
+  .filter(o => o.level >= 5.0)
+  .sort((a, b) => b.level - a.level)
+
+// Assess candidate abilities
+const assessment = await $.Person.assess({{
+  abilities: ['{frontmatter.elementId}'],
+  targetOccupation: 'occupation-code'
+}})
+```
+
+## Semantic Patterns
+
+```typescript
+// Ability relationships
+$.Person.has.Ability
+$.Occupation.requires.Ability
+$.Task.requires.Ability
+$.Assessment.measures.Ability
+
+// Ability development
+$.Training.develops.Ability
+$.Experience.strengthens.Ability
+$.Practice.improves.Ability
+```
+
+## Resources
+
+- [O\*NET Abilities: {frontmatter.name}](https://www.onetonline.org/find/descriptor/browse/Abilities/)
+- [O\*NET Content Model](https://www.onetcenter.org/content.html)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

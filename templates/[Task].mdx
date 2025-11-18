@@ -1,0 +1,137 @@
+---
+$id: https://occupations.org.ai/tasks/[taskId]
+$context: https://onet.org.ai
+$type: Task
+taskId: "[Unique task ID]"
+name: "[Task statement]"
+title: "[Task statement]"
+description: "[Detailed task description]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+category: "[Task category]"
+requiredSkills:
+  - elementId: "[Skill ID]"
+    name: "[Skill name]"
+requiredKnowledge:
+  - elementId: "[Knowledge ID]"
+    name: "[Knowledge name]"
+requiredAbilities:
+  - elementId: "[Ability ID]"
+    name: "[Ability name]"
+automationPotential: "[Low|Medium|High]"
+complexity: "[Low|Medium|High]"
+frequency: "[Rarely|Occasionally|Frequently|Daily]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Task"
+  taskId={frontmatter.taskId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Task ID**: {frontmatter.taskId}
+**Category**: {frontmatter.category}
+**Automation Potential**: {frontmatter.automationPotential}
+**Complexity**: {frontmatter.complexity}
+**Frequency**: {frontmatter.frequency}
+
+## Occupations Performing This Task
+
+<OccupationsByTaskTable occupations={frontmatter.occupations} />
+
+Occupations where this task is commonly performed.
+
+## Required Competencies
+
+### Skills
+
+<RequiredSkillsTable skills={frontmatter.requiredSkills} />
+
+### Knowledge
+
+<RequiredKnowledgeTable knowledge={frontmatter.requiredKnowledge} />
+
+### Abilities
+
+<RequiredAbilitiesTable abilities={frontmatter.requiredAbilities} />
+
+## Automation Analysis
+
+<AutomationInsights
+  automationPotential={frontmatter.automationPotential}
+  complexity={frontmatter.complexity}
+  taskName={frontmatter.name}
+/>
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Task } from 'occupations.org.ai'
+
+// Get task data
+const task = await $.Task.get('{frontmatter.taskId}')
+
+// Find who performs this task
+const workers = await db.query(
+  $.Person.performs.$.Task,
+  {{ where: {{ taskId: '{frontmatter.taskId}' }} }}
+)
+
+// Find automatable tasks
+if (task.automationPotential === 'High') {{
+  const automationOptions = await $.Task.findAutomation({{
+    taskId: '{frontmatter.taskId}',
+    technologies: ['AI', 'RPA', 'ML']
+  }})
+}}
+
+// Build workflow from tasks
+const workflow = await $.Workflow.create({{
+  name: 'Task workflow',
+  tasks: ['{frontmatter.taskId}'],
+  sequence: 'sequential'
+}})
+
+// Track task completion
+await $.Person.completes($.Task, {{
+  taskId: '{frontmatter.taskId}',
+  duration: 'PT2H',
+  quality: 0.95
+}})
+```
+
+## Semantic Patterns
+
+```typescript
+// Task relationships
+$.Person.performs.Task
+$.Occupation.includes.Task
+$.Workflow.contains.Task
+$.Process.requires.Task
+
+// Task automation
+$.Technology.automates.Task
+$.AI.assists.Task
+$.RPA.executes.Task
+
+// Task assignment
+$.Manager.assigns.Task
+$.Team.completes.Task
+$.System.schedules.Task
+```
+
+## Resources
+
+- [O\*NET Task Statements](https://www.onetonline.org/find/descriptor/browse/Tasks/)
+- [O\*NET Content Model](https://www.onetcenter.org/content.html)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

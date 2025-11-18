@@ -1,0 +1,144 @@
+---
+$id: https://occupations.org.ai/skills/2.B.5.a
+$context: https://onet.org.ai
+$type: Skill
+elementId: "2.B.5.a"
+name: "Programming"
+title: "Programming"
+description: "Writing computer programs for various purposes."
+category: "Technical Skills"
+subcategory: "Computer Programming"
+occupations:
+  - code: "15-1252.00"
+    name: "Software Developers"
+    importance: 4.88
+    level: 6.13
+  - code: "15-1251.00"
+    name: "Computer Programmers"
+    importance: 4.75
+    level: 6.00
+  - code: "15-1299.08"
+    name: "Computer Systems Engineers/Architects"
+    importance: 4.50
+    level: 5.75
+  - code: "15-1244.00"
+    name: "Network and Computer Systems Administrators"
+    importance: 3.88
+    level: 4.88
+  - code: "15-1253.00"
+    name: "Software Quality Assurance Analysts and Testers"
+    importance: 4.25
+    level: 5.50
+relatedSkills:
+  - elementId: "2.B.3.a"
+    name: "Critical Thinking"
+  - elementId: "2.A.1.b"
+    name: "Active Learning"
+  - elementId: "2.B.1.a"
+    name: "Reading Comprehension"
+relatedKnowledge:
+  - elementId: "2.C.3.a"
+    name: "Computers and Electronics"
+  - elementId: "2.C.4.e"
+    name: "Engineering and Technology"
+  - elementId: "2.C.4.a"
+    name: "Mathematics"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Skill"
+  onetElementId={frontmatter.elementId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Element ID**: {frontmatter.elementId}
+**Category**: {frontmatter.category}
+**Subcategory**: {frontmatter.subcategory}
+
+## Occupations Requiring This Skill
+
+<OccupationsBySkillTable occupations={frontmatter.occupations} skillName={frontmatter.name} />
+
+Programming is most critical for software developers, computer programmers, and related IT occupations. It requires both high importance (how critical the skill is) and high level (how advanced the proficiency needs to be).
+
+## Related Skills
+
+<RelatedSkillsTable skills={frontmatter.relatedSkills} />
+
+Programming is closely associated with critical thinking, active learning, and reading comprehension. These cognitive skills support the continuous learning required in programming.
+
+## Related Knowledge
+
+<RelatedKnowledgeTable knowledge={frontmatter.relatedKnowledge} />
+
+Success in programming requires deep knowledge of computers and electronics, engineering principles, and mathematical concepts.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Skill } from 'occupations.org.ai'
+
+// Get skill data
+const skill = await $.Skill.get('2.B.5.a')
+
+// Find occupations requiring this skill
+const occupations = await db.query(
+  $.Occupation.requires.$.Skill,
+  { where: { elementId: '2.B.5.a' } }
+)
+
+// Find high-importance occupations (importance >= 4.0)
+const criticalOccupations = skill.occupations
+  .filter(o => o.importance >= 4.0)
+  .sort((a, b) => b.importance - a.importance)
+
+// Find people with this skill
+const programmers = await db.query(
+  $.Person.has.$.Skill,
+  { where: { name: 'Programming' } }
+)
+
+// Match skill to training programs
+const bootcamps = await db.related(
+  skill,
+  $.Skill.taughtBy,
+  $.EducationalOccupationalProgram
+)
+```
+
+## Semantic Patterns
+
+```typescript
+// Skill relationships
+$.Person.has.Skill
+$.Person.develops.Skill
+$.Occupation.requires.Skill
+$.TrainingProgram.teaches.Skill
+$.JobPosting.requires.Skill
+
+// Skill development
+$.Course.builds.Skill
+$.Experience.strengthens.Skill
+$.Certification.validates.Skill
+$.Project.requires.Skill
+
+// Skill assessment
+$.Assessment.measures.Skill
+$.Interview.evaluates.Skill
+$.Portfolio.demonstrates.Skill
+```
+
+## Resources
+
+- [O\*NET Skills: Programming](https://www.onetonline.org/find/descriptor/browse/Skills/)
+- [O\*NET Content Model](https://www.onetcenter.org/content.html)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

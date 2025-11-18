@@ -1,0 +1,94 @@
+---
+$id: https://occupations.org.ai/tools/[toolId]
+$context: https://onet.org.ai
+$type: Tool
+toolId: "[Tool ID]"
+name: "[Tool name]"
+title: "[Tool name]"
+description: "[Tool description]"
+category: "[Category]"
+subcategory: "[Subcategory]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+    usage: "[Primary|Secondary|Occasional]"
+relatedTools:
+  - toolId: "[Related tool ID]"
+    name: "[Related tool name]"
+relatedTechnologies:
+  - techId: "[Tech ID]"
+    name: "[Tech name]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Tool"
+  toolId={frontmatter.toolId}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**Tool ID**: {frontmatter.toolId}
+**Category**: {frontmatter.category}
+**Subcategory**: {frontmatter.subcategory}
+
+## Occupations Using This Tool
+
+<OccupationsByToolTable occupations={frontmatter.occupations} toolName={frontmatter.name} />
+
+Occupations where this tool is commonly used.
+
+## Related Tools
+
+<RelatedToolsTable tools={frontmatter.relatedTools} />
+
+Other tools commonly used alongside {frontmatter.name}.
+
+## Related Technologies
+
+<RelatedTechnologiesTable technologies={frontmatter.relatedTechnologies} />
+
+Technologies used with this tool.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Tool } from 'occupations.org.ai'
+
+// Get tool data
+const tool = await $.Tool.get('{frontmatter.toolId}')
+
+// Find workers proficient with this tool
+const users = await db.query(
+  $.Person.uses.$.Tool,
+  {{ where: {{ toolId: '{frontmatter.toolId}' }} }}
+)
+
+// Find occupations requiring this tool
+const occupations = await db.query(
+  $.Occupation.requires.$.Tool,
+  {{ where: {{ name: '{frontmatter.name}' }} }}
+)
+```
+
+## Semantic Patterns
+
+```typescript
+// Tool relationships
+$.Person.uses.Tool
+$.Occupation.requires.Tool
+$.Task.requires.Tool
+$.Training.teaches.Tool
+```
+
+## Resources
+
+- [O\*NET Tools and Technology](https://www.onetonline.org/find/descriptor/browse/Tools_and_Technology/)
+
+## License
+
+This data is based on O\*NET 28.0 Database, sponsored by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). O\*NET data is available for public use under the [O\*NET Products License](https://www.onetcenter.org/license.html).

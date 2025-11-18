@@ -1,0 +1,101 @@
+---
+$id: https://occupations.org.ai/industries/[naicsCode]
+$context: https://naics.org.ai
+$type: Industry
+naicsCode: "[NAICS code]"
+name: "[Industry name]"
+title: "[Industry name]"
+description: "[Industry description]"
+sector: "[Sector code]"
+sectorName: "[Sector name]"
+level: "[2-digit|3-digit|4-digit|5-digit|6-digit]"
+parentCode: "[Parent NAICS code]"
+occupations:
+  - code: "[O*NET-SOC code]"
+    name: "[Occupation name]"
+    employment: 0
+    percentage: 0.0
+relatedIndustries:
+  - naicsCode: "[Related NAICS code]"
+    name: "[Related industry name]"
+---
+
+# {frontmatter.name}
+
+<WikiInfoBox
+  type="Industry"
+  naicsCode={frontmatter.naicsCode}
+  sector={frontmatter.sector}
+/>
+
+{frontmatter.description}
+
+## Overview
+
+**NAICS Code**: {frontmatter.naicsCode}
+**Sector**: {frontmatter.sectorName} ({frontmatter.sector})
+**Level**: {frontmatter.level}
+{frontmatter.parentCode && `**Parent Industry**: [${frontmatter.parentCode}](${frontmatter.parentCode}.mdx)`}
+
+## Occupations in This Industry
+
+<OccupationsByIndustryTable occupations={frontmatter.occupations} industryName={frontmatter.name} />
+
+Common occupations found in this industry, ranked by employment.
+
+## Related Industries
+
+<RelatedIndustriesTable industries={frontmatter.relatedIndustries} />
+
+Other industries with similar characteristics or supply chain relationships.
+
+## Usage in Business-as-Code
+
+```typescript
+import { $ } from 'sdk.do'
+import type { Industry } from 'occupations.org.ai'
+
+// Get industry data
+const industry = await $.Industry.get('{frontmatter.naicsCode}')
+
+// Find organizations in this industry
+const orgs = await db.query(
+  $.Organization.operatesIn.$.Industry,
+  {{ where: {{ naicsCode: '{frontmatter.naicsCode}' }} }}
+)
+
+// Find common occupations
+const topOccupations = industry.occupations
+  .sort((a, b) => b.employment - a.employment)
+  .slice(0, 10)
+
+// Industry analysis
+const analysis = await $.Industry.analyze({{
+  naicsCode: '{frontmatter.naicsCode}',
+  metrics: ['employment', 'growth', 'wages']
+}})
+```
+
+## Semantic Patterns
+
+```typescript
+// Industry relationships
+$.Organization.operatesIn.Industry
+$.Occupation.worksIn.Industry
+$.Industry.includes.Industry  // parent-child
+$.Industry.supplies.Industry  // supply chain
+
+// Industry analysis
+$.Report.analyzes.Industry
+$.Forecast.predicts.Industry
+$.Policy.regulates.Industry
+```
+
+## Resources
+
+- [NAICS Code {frontmatter.naicsCode}](https://www.census.gov/naics/)
+- [BLS Industry Data](https://www.bls.gov/iag/)
+
+## License
+
+NAICS codes are in the public domain and maintained by the U.S. Census Bureau, Statistics Canada, and Mexico's INEGI.
